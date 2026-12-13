@@ -1,0 +1,8 @@
+pandapower>=2.13
+numpy
+pandas
+matplotlib
+pyyaml
+streamlit
+jupyter
+numba
