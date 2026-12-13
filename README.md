@@ -18,7 +18,7 @@ Research on grid-edge DER security usually runs in three stages:
 | Grid impact | What can an attacker do with them on a real feeder? | **This is what's modelled here** |
 | Detection | How do you spot it and limit the damage? | Next step (see below) |
 
-This project is a small version of the grid-impact stage. Its biggest gap is the x-axis: it doesn't know what share of inverters an attacker could realistically reach. That's exactly what the measurement stage would supply.
+This project is a small version of the grid-impact stage. One working assumption is that some share of inverters is already compromised, which I sweep from 0 to 100% rather than trying to estimate. The measurement stage is what would pin that number down.
 
 ## Guiding Questions
 
@@ -28,7 +28,7 @@ This project is a small version of the grid-impact stage. Its biggest gap is the
 
 Attacks compare inverters picked at **random** (roughly, whatever is exposed) with the **weakest** ones: those furthest out electrically, where reactive power moves voltage the most.
 
-## Approach and Assumptions
+## Approach and Key Assumptions
 
 - **Feeder:** IEEE 33-bus test feeder (`pandapower.networks.case33bw()`), 12.66 kV, radial, about 3.7 MW peak load.
 - **Solar:** one system per load bus, sized to that bus's peak load (100% penetration = PV capacity equals peak demand). Inverters are rated 10% above the panels to leave room for reactive power.
